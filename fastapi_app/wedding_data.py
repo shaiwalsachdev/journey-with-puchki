@@ -85,6 +85,16 @@ WEDDING_DETAILS = {
     ],
     "videos": [
         {
+            "id": "save-the-date-reel",
+            "title": "Save The Date Reel (6 Dec 2026)",
+            "sub": "Childhood Memories Save The Date Video • Shaiwal & Shaila",
+            "duration": "0:43",
+            "badge": "Save The Date 💕",
+            "video_url": "/static/videos/save_the_date_reel.mp4",
+            "poster_url": "/static/videos/save_the_date_reel_poster.jpg",
+            "features": ["Childhood Memories", "5 Days Countdown", "S&S Monogram"]
+        },
+        {
             "id": "wedding-invite-bride",
             "title": "Bride's Family Wedding Invite",
             "sub": "Official Video Invitation from Shaila (Bride's Family)",

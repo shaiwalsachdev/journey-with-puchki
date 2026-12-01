@@ -281,6 +281,16 @@
             <!-- Video Version Switcher Tabs -->
             <div class="flex justify-center mb-8">
                 <div class="inline-flex p-1.5 rounded-2xl glass-royal border border-amber-400/30 gap-1.5 max-w-4xl w-full flex-wrap sm:flex-nowrap">
+                    <button id="tab-btn-save-the-date" onclick="switchVideo('save-the-date')"
+                        class="flex-1 py-3 px-3 rounded-xl text-xs sm:text-sm font-bold tracking-wide transition-all flex items-center justify-center gap-1.5 text-amber-100/70 hover:text-white">
+                        <span>💕</span>
+                        <span>Save The Date</span>
+                    </button>
+                    <button id="tab-btn-save-the-date" onclick="switchVideo('save-the-date')"
+                        class="flex-1 py-3 px-3 rounded-xl text-xs sm:text-sm font-bold tracking-wide transition-all flex items-center justify-center gap-1.5 text-amber-100/70 hover:text-white">
+                        <span>✨</span>
+                        <span>Save The Date</span>
+                    </button>
                     <button id="tab-btn-bride" onclick="switchVideo('bride')"
                         class="flex-1 py-3 px-3 rounded-xl text-xs sm:text-sm font-bold tracking-wide transition-all flex items-center justify-center gap-1.5 glass-tab-active text-amber-200">
                         <span>👰</span>
@@ -365,7 +375,27 @@
             </div>
 
             <!-- Mini Thumbnails for Direct Quick Selection -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-6xl mx-auto mt-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 max-w-6xl mx-auto mt-6">
+                <!-- Video 0 Preview Card: Save The Date Reel -->
+                <div onclick="switchVideo('save-the-date')" class="cursor-pointer glass-royal p-3.5 rounded-2xl border border-amber-500/20 hover:border-amber-400 transition-all flex gap-3.5 items-center group">
+                    <div class="relative w-20 h-14 rounded-lg overflow-hidden shrink-0 border border-amber-400/30">
+                        <img src="/static/videos/save_the_date_reel_poster.jpg" alt="Save The Date Reel" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                        <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+                            <span class="material-icons text-amber-300 text-2xl group-hover:scale-110 transition-transform">play_circle</span>
+                        </div>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5 mb-0.5">
+                            <span class="px-2 py-0.5 rounded text-[8px] font-extrabold uppercase bg-amber-500/20 text-amber-300">0:42 Min</span>
+                            <span class="text-[8px] text-amber-200/80 font-bold">Reel ✨</span>
+                        </div>
+                        <h4 class="font-cinzel text-xs font-bold text-white group-hover:text-amber-300 transition-colors leading-tight truncate">
+                            Save The Date Reel
+                        </h4>
+                        <p class="text-[9px] text-amber-100/60 truncate mt-0.5">6 Dec 2026 • Childhood</p>
+                    </div>
+                </div>
+
                 <!-- Video 1 Preview Card: Bride's Family -->
                 <div onclick="switchVideo('bride')" class="cursor-pointer glass-royal p-3.5 rounded-2xl border border-amber-500/20 hover:border-amber-400 transition-all flex gap-3.5 items-center group">
                     <div class="relative w-20 h-14 rounded-lg overflow-hidden shrink-0 border border-amber-400/30">
@@ -596,6 +626,20 @@
     <script>
         // Video Data Dictionary
         const videoData = {
+            "save-the-date": {
+                title: "Save The Date Reel (6 Dec 2026)",
+                sub: "Childhood Memories Save The Date Reel • Shaiwal & Shaila",
+                src: "/static/videos/save_the_date_reel.mp4",
+                poster: "/static/videos/save_the_date_reel_poster.jpg",
+                filename: "Save_The_Date_Shaiwal_Shaila_6Dec2026.mp4"
+            },
+            "save-the-date": {
+                title: "Save The Date Reel (6 Dec 2026)",
+                sub: "Childhood Memories Save The Date Video • Shaiwal & Shaila",
+                src: "/static/videos/save_the_date_reel.mp4",
+                poster: "/static/videos/save_the_date_reel_poster.jpg",
+                filename: "Save_The_Date_Shaiwal_Shaila_6Dec2026.mp4"
+            },
             bride: {
                 title: "Bride's Family Wedding Invite",
                 sub: "Official Video Invitation from Shaila (Bride's Family)",
@@ -630,6 +674,8 @@
         const videoTitle = document.getElementById('current-video-title');
         const videoSub = document.getElementById('current-video-sub');
         const downloadLink = document.getElementById('download-video-link');
+        const tabSaveTheDate = document.getElementById('tab-btn-save-the-date');
+        const tabSaveTheDate = document.getElementById('tab-btn-save-the-date');
         const tabBride = document.getElementById('tab-btn-bride');
         const tabBrideHaldi = document.getElementById('tab-btn-bride-haldi');
         const tabHaldi = document.getElementById('tab-btn-haldi');
@@ -643,6 +689,8 @@
             const inactiveClass = "flex-1 py-3 px-3 rounded-xl text-xs sm:text-sm font-bold tracking-wide transition-all flex items-center justify-center gap-1.5 text-amber-100/70 hover:text-white";
 
             // Update UI tabs
+            if (tabSaveTheDate) tabSaveTheDate.className = (type === 'save-the-date') ? activeClass : inactiveClass;
+            if (tabSaveTheDate) tabSaveTheDate.className = (type === 'save-the-date') ? activeClass : inactiveClass;
             if (tabBride) tabBride.className = (type === 'bride') ? activeClass : inactiveClass;
             if (tabBrideHaldi) tabBrideHaldi.className = (type === 'bride-haldi') ? activeClass : inactiveClass;
             if (tabHaldi) tabHaldi.className = (type === 'haldi') ? activeClass : inactiveClass;
